@@ -30,3 +30,7 @@ assets/video/showroom.mp4  tour de 35 s, sem áudio (1,2 MB)
 - Logo: frame final dos reels (versão P&B atual, "Exclusividade · Guilarducci · Mármores e Quartzitos").
 - Revista Elitte Sul de Minas (posts do Instagram): endereço novo, cozinha em Taj Mahal, sócios.
 - Reels do @pablobarao: citação sobre paginação de veios e o FAQ sobre quantidade de chapas.
+
+## Alteração 03/12/2026 (pedido do cliente)
+- Seção Showroom virou **Fábrica e showroom**, com carrossel de 21 fotos enviadas pelo cliente (pasta "Fábrica e Showroom" no Drive) + o vídeo do tour. Toque abre em tela cheia.
+- Ficaram de fora: fotos repetidas da recepção e da fachada à noite, duas fotos com a sombra de quem fotografou, uma com o reflexo do fotógrafo no espelho e uma vista aérea quase igual à primeira.
