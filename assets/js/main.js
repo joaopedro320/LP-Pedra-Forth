@@ -392,44 +392,55 @@
     conts.forEach(function (el) { io3.observe(el); });
   }
 
-  /* Carrossel de avaliações */
+  /* Carrosséis (avaliações e fábrica/showroom) */
   $$("[data-carrossel]").forEach(function (car) {
-    var tr = $(".aval-trilho", car), barra = $(".aval-barra span", car), cards = $$(".aval-card", car);
-    function passoW() { return cards[0] ? cards[0].getBoundingClientRect().width + 16 : tr.clientWidth; }
+    var tr = $("[data-trilho]", car), barra = $("[data-barra] span", car), itens = $$("[data-item]", car);
+    if (!tr) return;
+    var porTela = car.getAttribute("data-passo") === "tela";
+    function gap() { return parseFloat(getComputedStyle(tr).columnGap || getComputedStyle(tr).gap) || 16; }
+    function passoW() {
+      if (porTela) return Math.max(200, tr.clientWidth * 0.8);
+      return itens[0] ? itens[0].getBoundingClientRect().width + gap() : tr.clientWidth;
+    }
     function ir(dir) {
       var max = tr.scrollWidth - tr.clientWidth - 4;
       if (dir > 0 && tr.scrollLeft >= max) tr.scrollTo({ left: 0, behavior: reduz ? "auto" : "smooth" });
       else if (dir < 0 && tr.scrollLeft <= 4) tr.scrollTo({ left: tr.scrollWidth, behavior: reduz ? "auto" : "smooth" });
       else tr.scrollBy({ left: dir * passoW(), behavior: reduz ? "auto" : "smooth" });
     }
-    $$(".aval-btn", car).forEach(function (b) { b.addEventListener("click", function () { ir(parseInt(b.getAttribute("data-dir"), 10)); reiniciar(); }); });
+    $$("[data-dir]", car).forEach(function (b) { b.addEventListener("click", function () { ir(parseInt(b.getAttribute("data-dir"), 10)); reiniciar(); }); });
     tr.addEventListener("keydown", function (e) {
       if (e.key === "ArrowRight") { e.preventDefault(); ir(1); reiniciar(); }
       if (e.key === "ArrowLeft") { e.preventDefault(); ir(-1); reiniciar(); }
     });
     function barraUpd() {
-      var vis = tr.clientWidth / tr.scrollWidth, pos = tr.scrollLeft / Math.max(1, tr.scrollWidth - tr.clientWidth);
+      if (!barra) return;
+      var vis = Math.min(1, tr.clientWidth / Math.max(1, tr.scrollWidth)), pos = tr.scrollLeft / Math.max(1, tr.scrollWidth - tr.clientWidth);
       barra.style.width = (vis * 100).toFixed(2) + "%";
-      barra.style.transform = "translateX(" + (pos * (1 / vis - 1) * 100).toFixed(2) + "%)";
+      barra.style.transform = "translateX(" + (vis < 1 ? pos * (1 / vis - 1) * 100 : 0).toFixed(2) + "%)";
     }
     tr.addEventListener("scroll", function () { requestAnimationFrame(barraUpd); }, { passive: true });
     window.addEventListener("resize", barraUpd);
+    window.addEventListener("load", barraUpd);
     barraUpd();
-    /* arrastar com o mouse */
+    /* arrastar com o mouse (sem abrir a foto ao soltar) */
     var arr = false, x0 = 0, s0 = 0, moveu = false;
     tr.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") return; arr = true; moveu = false; x0 = e.clientX; s0 = tr.scrollLeft; });
     window.addEventListener("pointermove", function (e) {
       if (!arr) return; var dx = e.clientX - x0;
-      if (Math.abs(dx) > 4) { moveu = true; tr.classList.add("is-arrastando"); }
-      tr.scrollLeft = s0 - dx;
+      if (Math.abs(dx) > 5) { moveu = true; tr.classList.add("is-arrastando"); }
+      if (moveu) tr.scrollLeft = s0 - dx;
     });
     window.addEventListener("pointerup", function () {
       if (!arr) return; arr = false; tr.classList.remove("is-arrastando");
-      if (moveu) { var w = passoW(); tr.scrollTo({ left: Math.round(tr.scrollLeft / w) * w, behavior: "smooth" }); reiniciar(); }
+      if (moveu) { reiniciar(); setTimeout(function () { moveu = false; }, 0); }
     });
-    /* autoplay discreto */
+    tr.addEventListener("click", function (e) { if (moveu) { e.stopPropagation(); e.preventDefault(); } }, true);
+    tr.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    /* autoplay discreto (desligado com data-auto="0") */
+    var auto = car.getAttribute("data-auto") !== "0";
     var timer = null, pausa = false, visivel = false;
-    function reiniciar() { clearInterval(timer); if (reduz) return; timer = setInterval(function () { if (!pausa && visivel && !document.hidden) ir(1); }, 5500); }
+    function reiniciar() { clearInterval(timer); if (reduz || !auto) return; timer = setInterval(function () { if (!pausa && visivel && !document.hidden) ir(1); }, 5500); }
     car.addEventListener("mouseenter", function () { pausa = true; });
     car.addEventListener("mouseleave", function () { pausa = false; });
     car.addEventListener("focusin", function () { pausa = true; });

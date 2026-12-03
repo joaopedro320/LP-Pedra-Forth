@@ -547,3 +547,30 @@ fieldset.campo{border:0;margin:0;padding:0;min-width:0}
   .cinetica-linha{transform:none!important}
   .btn-wa::before,.btn-escuro::before{display:none}
 }
+
+/* =====================================================================
+   v3: carrossel Fábrica e showroom (fotos do cliente)
+   ===================================================================== */
+.fab{margin-top:4px}
+.fab-trilho{display:flex;gap:12px;margin:0;padding:0 0 4px;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
+.fab-trilho::-webkit-scrollbar{display:none}
+.fab-trilho.is-arrastando{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.fab-trilho:focus-visible{outline:2px solid var(--champanhe);outline-offset:4px}
+.fab-item{flex:none;height:clamp(320px,38vw,500px);scroll-snap-align:start;position:relative;overflow:hidden;background:var(--carvao)}
+.fab-item button{all:unset;display:block;height:100%;cursor:zoom-in;position:relative}
+.fab-item button:focus-visible{outline:2px solid var(--champanhe);outline-offset:-2px}
+.fab-item img{height:100%;width:auto;max-width:none;object-fit:cover;transition:transform 1s var(--ease);-webkit-user-drag:none}
+.fab-item:hover img{transform:scale(1.04)}
+.fab-item .leg{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;color:var(--branco);font-size:.84rem;line-height:1.35;background:linear-gradient(transparent,rgba(0,0,0,.75));transform:translateY(100%);transition:transform .5s var(--ease)}
+.fab-item:hover .leg,.fab-item button:focus-visible .leg{transform:none}
+.fab-video{aspect-ratio:3/4}
+.fab-video video{width:100%;height:100%;object-fit:cover}
+.fab-video .selo{position:absolute;left:14px;top:14px;z-index:1;font-family:var(--f-tit);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;background:rgba(17,17,17,.7);padding:7px 10px;color:var(--branco)}
+.fab-controles{margin-top:22px}
+.fab-dica{margin:0;color:var(--suave-dk);font-size:.84rem;white-space:nowrap}
+@media (hover:none){.fab-item .leg{transform:none;padding-top:30px;font-size:.78rem}}
+@media (max-width:560px){
+  .fab-item{height:clamp(300px,96vw,440px)}
+  .fab-dica{display:none}
+}
+@media (prefers-reduced-motion:reduce){.fab-item img{transition:none}}
